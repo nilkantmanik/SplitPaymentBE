@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import errorHandlerMiddleware from "./utils/GlobalErrorHandler";
 
 import authRoutes from "./routes/auth.routes";
+import groupRoutes from "./routes/group.routes";
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use(cookieParser());
 
 // routes
 app.use("/api/auth", authRoutes);
+app.use("/api/group", groupRoutes);
 
 app.get("/api", (req, res) => {
   res.json({ success: true, message: "Server is Up and Running" });

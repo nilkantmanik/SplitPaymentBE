@@ -167,3 +167,12 @@ export const getProfile = catchAsync(async (req: Request, res: Response) => {
     200
   );
 });
+export const getAllUsers = catchAsync(async (req: Request, res: Response) => {
+  const Users = await UserModel.find();
+
+  if (!Users) {
+    return errorHandler(res, "User does Not exists");
+  }
+
+  return successHandler(res, Users, "Users Details fetched Succesfully", 200);
+});

@@ -1,6 +1,11 @@
 import express from "express";
 
-import { getProfile, login, signup } from "../controllers/auth.controller";
+import {
+  getProfile,
+  login,
+  signup,
+  getAllUsers,
+} from "../controllers/auth.controller";
 import authenticateUser from "../middlewares/authenticate";
 
 const router = express.Router();
@@ -16,6 +21,7 @@ router.post("/login", login);
 
 // // Get User Profile (Protected)
 router.get("/me", authenticateUser, getProfile);
+router.get("/getall", authenticateUser, getAllUsers);
 
 // User Logout (Protected)
 // router.post("/sign-out", authenticateUser , logout);
